@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="auth-panel" id="authPanel">
+      <div>
+        <p class="eyebrow">Intern Task 2</p>
+        <h1>Task Management Application</h1>
+        <p class="intro">Sign in with any name and email to create, update, filter, and track your tasks.</p>
+      </div>
+
+      <form class="auth-form" id="loginForm">
+        <label>
+          Full name
+          <input id="nameInput" type="text" placeholder="Ranjith Kumar" required>
+        </label>
+        <label>
+          Email
+          <input id="emailInput" type="email" placeholder="ranjith@example.com" required>
+        </label>
+        <button type="submit">Sign In</button>
+      </form>
+    </section>
+
+    <section class="dashboard hidden" id="dashboard">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Task Dashboard</p>
+          <h1>Welcome, <span id="userName">User</span></h1>
+        </div>
+        <button class="secondary-btn" id="logoutBtn" type="button">Logout</button>
+      </header>
+
+      <section class="stats-grid" aria-label="Task summary">
+        <article>
+          <span id="totalCount">0</span>
+          <p>Total Tasks</p>
+        </article>
+        <article>
+          <span id="pendingCount">0</span>
+          <p>Pending</p>
+        </article>
+        <article>
+          <span id="progressCount">0</span>
+          <p>In Progress</p>
+        </article>
+        <article>
+          <span id="doneCount">0</span>
+          <p>Completed</p>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <form class="task-form" id="taskForm">
+          <h2 id="formTitle">Create Task</h2>
+          <input id="taskId" type="hidden">
+
+          <label>
+            Task title
+            <input id="titleInput" type="text" placeholder="Design login page" required>
+          </label>
+
+          <label>
+            Description
+            <textarea id="descriptionInput" rows="4" placeholder="Write a short task description"></textarea>
+          </label>
+
+          <div class="form-row">
+            <label>
+              Due date
+              <input id="dueDateInput" type="date" required>
+            </label>
+            <label>
+              Status
+              <select id="statusInput">
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submitTaskBtn">Add Task</button>
+            <button class="secondary-btn hidden" type="button" id="cancelEditBtn">Cancel</button>
+          </div>
+        </form>
+
+        <section class="task-list-panel">
+          <div class="list-header">
+            <div>
+              <h2>My Tasks</h2>
+              <p>Manage your work from one simple board.</p>
+            </div>
+            <select id="filterInput" aria-label="Filter tasks">
+              <option value="All">All</option>
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+
+          <div class="task-list" id="taskList"></div>
+          <p class="empty-state hidden" id="emptyState">No tasks found. Create your first task.</p>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
